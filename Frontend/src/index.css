@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg: #070B12;
+  --surface: #0F1825;
+  --surface2: #162032;
+  --border: rgba(255,255,255,0.07);
+  --accent: #00D9FF;
+  --accent-glow: rgba(0,217,255,0.15);
+  --accent2: #F59E0B;
+  --success: #10B981;
+  --danger: #EF4444;
+  --text-primary: #F1F5F9;
+  --text-muted: #64748B;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #EEF2FF;
+  --surface: #FFFFFF;
+  --surface2: #F1F5F9;
+  --border: rgba(0,0,0,0.08);
+  --accent: #4F46E5;
+  --accent-glow: rgba(79,70,229,0.12);
+  --accent2: #D97706;
+  --success: #059669;
+  --danger: #DC2626;
+  --text-primary: #0F172A;
+  --text-muted: #64748B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Theme transitions only on elements that actually change with theme toggle */
+body, nav, main, section, footer, .theme-transition {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* GPU acceleration layer for scroll-driven elements */
+.scroll-scene {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* CSS-driven particle animation (offloaded from JS) */
+@keyframes particle-float {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  25% { transform: translate(10px, -20px); opacity: 0.5; }
+  50% { transform: translate(-8px, -10px); opacity: 0.3; }
+  75% { transform: translate(5px, 15px); opacity: 0.45; }
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: particle-float var(--duration) var(--delay) ease-in-out infinite;
+}
+
+/* CSS-driven pulse dot */
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* CSS-driven bounce */
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.bounce-chevron {
+  animation: bounce-down 1.5s ease-in-out infinite;
+}
+
+/* Utility classes for theme colors */
+.bg-forge-bg { background: var(--bg); }
+.bg-forge-surface { background: var(--surface); }
+.bg-forge-surface2 { background: var(--surface2); }
+.border-forge { border-color: var(--border); }
+.text-forge-primary { color: var(--text-primary); }
+.text-forge-muted { color: var(--text-muted); }
+.text-forge-accent { color: var(--accent); }
+.text-forge-accent2 { color: var(--accent2); }
+.text-forge-success { color: var(--success); }
+.text-forge-danger { color: var(--danger); }
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
