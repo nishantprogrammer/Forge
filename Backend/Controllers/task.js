@@ -30,11 +30,21 @@ export const createTask = async (req, res) => {
 export const getTasksByProject = async (req, res) => {
     try {
         const { project_id } = req.params;
-        const { status, sort, page = 1, limit = 10 } = req.query;
+        const { status, sort, search, page = 1, limit = 10 } = req.query;
 
         const query = { project_id };
-        if (status) {
+        
+        // Filter by status
+        if (status && status !== 'all') {
             query.status = status;
+        }
+
+        // Search by title or description
+        if (search) {
+            query.$or = [
+                { title: { $regex: search, $options: 'i' } },
+                { description: { $regex: search, $options: 'i' } }
+            ];
         }
 
         const skip = (parseInt(page) - 1) * parseInt(limit);

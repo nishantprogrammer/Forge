@@ -34,10 +34,29 @@ export const getAllProjects = async (req, res) => {
         const limit = parseInt(req.query.limit) || 10;
         const skip = (page - 1) * limit;
 
-        const projects = await Project.find()
-            .skip(skip)
-            .limit(limit)
-            .sort({ createdAt: -1 });
+        const projects = await Project.aggregate([
+            {
+                $lookup: {
+                    from: "tasks",
+                    localField: "_id",
+                    foreignField: "project_id",
+                    as: "tasks"
+                }
+            },
+            {
+                $addFields: {
+                    taskCount: { $size: "$tasks" }
+                }
+            },
+            {
+                $project: {
+                    tasks: 0
+                }
+            },
+            { $sort: { createdAt: -1 } },
+            { $skip: skip },
+            { $limit: limit }
+        ]);
 
         const total = await Project.countDocuments();
 

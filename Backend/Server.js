@@ -8,12 +8,8 @@ import taskRoutes from './Routes/taskRoutes.js'
 dotenv.config({})
 const app = express();
 
-// CORS — allow frontend dev server
-app.use(cors({
-  origin: ['http://localhost:5173', 'http://127.0.0.1:5173'],
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
-  credentials: true,
-}));
+// CORS — allow all origins for development
+app.use(cors());
 
 app.use(express.json())
 
